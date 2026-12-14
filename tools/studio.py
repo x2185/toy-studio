@@ -94,6 +94,10 @@ def inspect(p, rid):
                    "产品资料变化，请新建任务")
         step = r["steps"][index]
         info.update(step=step, deliverable=f"{index+1:02}-{step}.md", **resolve(step))
+        if step in ("review", "render"):
+            info["optional_guide"] = "DESIGN.md"
+            info["optional_tools"] = (["tools.forms", "tools.cad_batch"] if step == "review"
+                                      else ["tools/render_safe.ps1"])
         if step == "render":
             assets = m.validate(p)[1]
             if not any(a["kind"] == "model" and a["path"].lower().endswith(".bip")

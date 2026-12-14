@@ -1,0 +1,12 @@
+import Rhino.Geometry as R
+P = R.Point3d
+sections = profiles[int(x)-1]
+curves = []
+for station, width, height in sections:
+    plane = R.Plane(P(station,0,0), R.Vector3d.YAxis, R.Vector3d.ZAxis)
+    curves.append(R.Ellipse(plane,width,height*float(y)/100).ToNurbsCurve())
+body = R.Brep.CreateFromLoft(curves,P.Unset,P.Unset,R.LoftType.Straight,False)[0]
+body = body.CapPlanarHoles(0.001)
+if body.SolidOrientation == R.BrepSolidOrientation.Inward:
+    body.Flip()
+a = [body]

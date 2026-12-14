@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok 创意风格"
+  short_description: "Create reusable TikTok product video creative directions."
+  default_prompt: "Use $tiktok-creative-styles to propose creative routes for this product."

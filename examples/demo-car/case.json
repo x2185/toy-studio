@@ -1,0 +1,15 @@
+{
+  "product": "虚构样车 C01",
+  "direction": "桌面近景，展示颜色和手推动作",
+  "assets": {"A1":"虚构正面照片","A2":"虚构侧面手推片段"},
+  "facts": {"color":"blue","power":"unconfirmed"},
+  "actions": {"push":"A2"},
+  "shots": [
+    [0,2,"A1","color","","See that blue?"],
+    [2,7,"A1","color","","Here's the car from the front."],
+    [7,17,"A2","","push","Watch my hand push it across the table."],
+    [17,25,"A2","color","push","Here's the same push from the side."],
+    [25,30,"A1","color","","Take a closer look at the blue car."]
+  ],
+  "prompt": "Match A1 for the blue car. Follow A2 for hand contact and motion. Keep the hand visible throughout the push."
+}

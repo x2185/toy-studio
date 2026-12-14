@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品资料整理"
+  short_description: "Turn product assets into reusable TikTok creative briefs."
+  default_prompt: "Use $product-brief-builder to create a factual TikTok product brief from these materials."

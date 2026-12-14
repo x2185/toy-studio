@@ -1,0 +1,35 @@
+# Toy Studio
+
+玩具产品设计与内容生产的 Skill 源码仓库 · v0.1.0
+
+第一阶段保存五个策划技能的可追溯副本。日常使用仍从原有 Codex 安装目录加载。克隆、校验和提交都不会安装技能或触发视频生成。
+
+## 从这里开始
+
+| 顺序 | 技能 | 交付与复核 |
+| --- | --- | --- |
+| 1 | [产品资料](skills/product-brief-builder/SKILL.md) | 区分已证实的功能和待确认信息 |
+| 2 | [创意方向](skills/tiktok-creative-styles/SKILL.md) | 根据证据选择可拍的场景 |
+| 3 | [脚本分镜](skills/tiktok-script-storyboard/SKILL.md) | 逐镜注明时间和来源 |
+| 4 | [操作参考](skills/physical-product-action-references/SKILL.md) | 涉及机械动作时在策划前先查素材，写提示词前再核对 |
+| 5 | [即梦提示词](skills/jimeng-prompt-variants/SKILL.md) | 输出提示词及变体，缺素材的部分单列 |
+
+[虚构样车案例](examples/demo-car/case.json) 展示字段如何传递。样车可确认蓝色和手推画面，动力方式未知，因此镜头不宣称电动。每行分镜依次为开始秒、结束秒、素材编号、事实键、动作键、口播。空字符串表示无需引用该类证据。这里只做结构与引用检查，不判断自然语言真伪，也不运行生成模型。
+
+## 离线验收
+
+在仓库根目录使用 Python 3.10 或以上，无需安装第三方库。
+
+```powershell
+python -B tools/check.py
+python -B -m unittest discover -s tests -v
+```
+
+本机可选运行 `python -B tools/check.py --compare-installed`，只读比较五个包与当前用户安装目录中的同名文件。其他机器未安装时跳过此项。
+
+## 版本与边界
+
+- [源码清单](catalog/skills.json) 记录引入来源及逐文件 SHA-256。0.1.0 是本仓库初始版本，不代表上游版本。五个包没有必装的其他技能。
+- [策划组合](catalog/profiles.json) 记录工作顺序，暂不自动调度或安装。
+- [依赖登记](catalog/dependencies.json) 仅保存其余技能的入口指纹。pending 表示待评估导入，independent 表示独立发布，external 表示外部维护。bundled 表示随父包管理。入口指纹不代表整个包的版本。
+- 后续维护先在分支中修改源码，逐文件审查并更新清单，再运行检查。仓库与已安装版发生差异时先比较，不自动覆盖。详见 [维护约定](AGENTS.md)。

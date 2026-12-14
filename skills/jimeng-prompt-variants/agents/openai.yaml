@@ -1,0 +1,4 @@
+interface:
+  display_name: "即梦提示词与变体"
+  short_description: "Create JiMeng prompts, safeguards, and 20 creative variants."
+  default_prompt: "Use $jimeng-prompt-variants to turn this storyboard into JiMeng prompts and variants."

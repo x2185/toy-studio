@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品动作参考锁定"
+  short_description: "Use real action assets to prevent product-mechanism drift in AI video."
+  default_prompt: "Use $physical-product-action-references to map my product action assets before creating AI video prompts."

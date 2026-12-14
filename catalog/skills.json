@@ -1,0 +1,50 @@
+{
+  "baseline": "2026-12-14",
+  "skills": {
+    "product-brief-builder": {
+      "version": "0.1.0",
+      "source": "~/.codex/skills/product-brief-builder",
+      "requires": [],
+      "sha256": {
+        "SKILL.md": "ae471b522f3e02b16ce5ab4631c04c1210f9ef4f07abe461cc56dd4e2172e212",
+        "agents/openai.yaml": "6b8b7c2451d880ef3bc88c17fe1e16cd72378ed7f35e10cc22801419810f0c16"
+      }
+    },
+    "tiktok-creative-styles": {
+      "version": "0.1.0",
+      "source": "~/.codex/skills/tiktok-creative-styles",
+      "requires": [],
+      "sha256": {
+        "SKILL.md": "aebf054c32a17773937128bbb19b9504f7e4d3f204053d03ed307e3ad36705e2",
+        "agents/openai.yaml": "2c8d4357ad6f6e4c38dbc37534b252660496f894dd808a184fb9a15f53fc8b8c"
+      }
+    },
+    "tiktok-script-storyboard": {
+      "version": "0.1.0",
+      "source": "~/.codex/skills/tiktok-script-storyboard",
+      "requires": [],
+      "sha256": {
+        "SKILL.md": "c472237fe4d70ccf39be78c920e17ddc2a221a4e3b0b43eda15aa08b2af149f2",
+        "agents/openai.yaml": "f96837fe79bd3d8d7c0dbb0b699d1fc66f238dfdd20400b87284d1d5e6a4bceb"
+      }
+    },
+    "physical-product-action-references": {
+      "version": "0.1.0",
+      "source": "~/.codex/skills/physical-product-action-references",
+      "requires": [],
+      "sha256": {
+        "SKILL.md": "ced16057b3561254c1217291da516041ef19b1c63f1b61a63ee08aa171ef7b8e",
+        "agents/openai.yaml": "db5651912f0ee8214c66aefc26b0c3f9e5bd4e9392bcd63bc567747452970821"
+      }
+    },
+    "jimeng-prompt-variants": {
+      "version": "0.1.0",
+      "source": "~/.codex/skills/jimeng-prompt-variants",
+      "requires": [],
+      "sha256": {
+        "SKILL.md": "3ca9edebe4dbe46f86913bc840748d520267ae6f810bf51e0487015ce55bb56f",
+        "agents/openai.yaml": "9f94069781113678b7a6f9c0ae22ad82366ef79003d566ad7d661acd2255b7a7"
+      }
+    }
+  }
+}

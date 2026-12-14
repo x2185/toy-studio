@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok 英文脚本与分镜"
+  short_description: "Create 30-second US TikTok scripts and five-shot storyboards."
+  default_prompt: "Use $tiktok-script-storyboard to write a 30-second US TikTok script and storyboard."

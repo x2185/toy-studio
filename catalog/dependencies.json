@@ -1,0 +1,70 @@
+{
+  "product-design-review": {
+    "status": "pending",
+    "entry_sha256": "053cc423bc2f56e1f3dcd76eca30d1e9842d2572716cbf6de5c0974651940c38"
+  },
+  "keyshot10-product-variants": {
+    "status": "pending",
+    "entry_sha256": "4ca7746439124398cd4a76a48df95ee55f71561b75fa8358219d714f2206e5b7"
+  },
+  "artifact-template-tiktok": {
+    "status": "pending",
+    "entry_sha256": "16801e70c1a1fc7cb2842375f2c453c9352d25b540775d6b92766898a0c740a1"
+  },
+  "startinal-jimeng-short-video-production": {
+    "status": "pending",
+    "entry_sha256": "64beb2fc8c449ef717403f6d63ce54f4b3ace157496ed082929f02098e2ebe5c",
+    "bundled": [
+      "jimeng-cli-multireference-video"
+    ]
+  },
+  "toy-demo-roughcut": {
+    "status": "independent",
+    "entry_sha256": "4deb7b7a4bae45599505d1908dfd3bd5451ca847b09030955bc2b942402894cd",
+    "version": "1.4.0"
+  },
+  "openstoryline-install": {
+    "status": "external",
+    "entry_sha256": "38aa7e901e4160c69e8cfeb12b0bbd70ead059ebe3dfd1f45d4ffc7db7464ab7"
+  },
+  "openstoryline-use": {
+    "status": "external",
+    "entry_sha256": "039576d90fae1baf735767a88ec1135dc38a5e6ccad8dbde84c2d6abc86b71ef"
+  },
+  "media-use": {
+    "status": "external",
+    "entry_sha256": "1301ea7cb53a0a44f5c7d62c34cba7e00b9e69b31bed57dc8d645417cea0da7c"
+  },
+  "hyperframes": {
+    "status": "external",
+    "entry_sha256": "a6e5a1f0c8f65f54864530dd2c8fb7ae828bf55069188c2fa386da6696bc8d1e"
+  },
+  "hyperframes-animation": {
+    "status": "external",
+    "entry_sha256": "69a9903796e65c66edbe9ec9621eca8953c7cc2a93a718687306891daf0463d4"
+  },
+  "hyperframes-audio": {
+    "status": "external",
+    "entry_sha256": "b87290893abdafc28f26c18e362c069501ffbffd5027e793d4bd9731f68465f3"
+  },
+  "hyperframes-cli": {
+    "status": "external",
+    "entry_sha256": "1ea0ee445a628d1f7e8308b9b44ffdf9cd6b012d352476443afdbf26f02db093"
+  },
+  "hyperframes-core": {
+    "status": "external",
+    "entry_sha256": "4dda519b1ed10ccbefffd001bef6e72c091ccdcf57ff68aaf4563100130cf002"
+  },
+  "hyperframes-creative": {
+    "status": "external",
+    "entry_sha256": "488782fc741a43e002b5c6ac0da69cc2b12abaa42b6c0056df2aa53bea553c16"
+  },
+  "hyperframes-keyframes": {
+    "status": "external",
+    "entry_sha256": "924d038dc7eb20d16e05fa0e9837fa50bdcac0ce131aee80ebd8188cb67110d1"
+  },
+  "hyperframes-registry": {
+    "status": "external",
+    "entry_sha256": "9bb3d0f74b47bf7fe93208228d4bd4431538bff9440d074271a4b413a9f6cc3d"
+  }
+}

@@ -91,6 +91,10 @@ def validate(p):
     meta = safe(p, META)
     raw = safe(meta, "product.json").read_bytes()
     table = safe(meta, "assets.csv").read_bytes()
+    return validate_content(p, raw, table)
+
+
+def validate_content(p, raw, table):
     d = json.loads(raw.decode("utf-8-sig"))
     need(isinstance(d, dict) and d.keys() == new_data("", "").keys(), "产品字段缺失或多余")
     need(d["schema"] == 1 and d["product_id"] == p.name, "格式或产品编号错误")

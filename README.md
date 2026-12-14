@@ -1,6 +1,8 @@
 # Toy Studio
 
-玩具产品设计与内容生产的 Skill 源码仓库 · v0.4.0
+玩具产品设计与内容生产的 Skill 源码仓库 · v0.5.0
+
+第五阶段新增 [本机管理后台与经验库](DASHBOARD.md)。Windows 双击 Dashboard.cmd 启动。只读展示技能入口，反馈按产品独立保存，采纳后仍由用户决定是否用于新任务。
 
 第四阶段提供 [团队安装与回滚手册](TEAM.md)。Windows 解压后双击 ToyStudio.cmd，先看变更清单，再确认。现有同名 Skill 保留原状，不纳入管理。
 

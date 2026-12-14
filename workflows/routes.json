@@ -1,0 +1,21 @@
+{
+  "steps": {
+    "brief": ["product-brief-builder", "核对素材和已确认事实，列出限制与缺项。"],
+    "actions": ["physical-product-action-references", "逐动作映射实拍编号、状态与时间段，缺证据时不得编造。"],
+    "styles": ["tiktok-creative-styles", "按用户数量和受众提出方向，标明本轮采用的方向。"],
+    "script": ["tiktok-script-storyboard", "按选定方向写口播、字幕、时间、素材编号及披露提示。"],
+    "prompts": ["jimeng-prompt-variants", "沿用分镜和动作映射，交付用户要求数量的提示词及限制。"],
+    "review": ["product-design-review", "依据图片或模型输出改款建议、保留项与需确认的尺寸。"],
+    "render": ["keyshot10-product-variants", "确认场景与材质映射后按请求渲染，核对并登记输出图。"],
+    "package": ["startinal-jimeng-short-video-production", "核对选定脚本与素材，只制作离线即梦提交包，不提交生成。"],
+    "cut": ["toy-demo-roughcut", "仅使用登记的原片，按要求粗剪并复核，登记成片或草稿。"]
+  },
+  "routes": {
+    "script": ["brief","actions","styles","script"],
+    "planning": ["brief","actions","styles","script","prompts"],
+    "design": ["brief","review"],
+    "render": ["brief","review","render"],
+    "jimeng": ["brief","actions","prompts","package"],
+    "footage": ["brief","cut"]
+  }
+}

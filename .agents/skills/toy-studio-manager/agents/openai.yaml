@@ -1,0 +1,4 @@
+interface:
+  display_name: "Toy Studio 总调度"
+  short_description: "按产品编号组织多技能工作流，保存成果并续接未完成的任务"
+  default_prompt: "使用 $toy-studio-manager 预览 DEMO01 从产品简报到分镜的流程。"

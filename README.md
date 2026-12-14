@@ -1,6 +1,8 @@
 # Toy Studio
 
-玩具产品设计与内容生产的 Skill 源码仓库 · v0.2.0
+玩具产品设计与内容生产的 Skill 源码仓库 · v0.3.0
+
+第三阶段新增 [项目总调度 Skill](.agents/skills/toy-studio-manager/SKILL.md) 和 [多技能工作流](workflows/README.md)。在本项目中可请求「用 $toy-studio-manager 预览 DEMO01 的分镜流程」。预览只读，执行时由 Codex 逐步工作并登记成果。
 
 第二阶段新增 [ToyProjects 产品资料中心](contracts/products.md)。支持产品建档、素材登记、证据校验、简报与任务快照。真实档案保存在仓库外，不自动同步到技能目录。
 

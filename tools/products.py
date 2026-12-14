@@ -154,14 +154,15 @@ def brief(d, assets, missing):
     return "\n".join(lines) + "\n"
 
 
-def build(p, workflow=None):
+def build(p, workflow=None, *, snapshot_only=False):
     d, assets, missing, files = validate(p)
     text = brief(d, assets, missing)
     target = safe(p, META + "/brief.md")
-    tmp = target.with_name("." + uuid4().hex)
-    with tmp.open("x", encoding="utf8") as f:
-        f.write(text)
-    tmp.replace(target)
+    if not snapshot_only:
+        tmp = target.with_name("." + uuid4().hex)
+        with tmp.open("x", encoding="utf8") as f:
+            f.write(text)
+        tmp.replace(target)
     if not workflow:
         return f"{target} | {len(assets)} assets | 缺少动作依据 {missing}"
     need(not missing, f"缺少动作依据 {missing}")
@@ -170,7 +171,7 @@ def build(p, workflow=None):
     rid = now.strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex[:8]
     folder = safe(p, "runs/" + rid)
     folder.mkdir()
-    files["brief.md"] = target.read_bytes()
+    files["brief.md"] = text.encode("utf8") if snapshot_only else target.read_bytes()
     for name, content in files.items():
         (folder / name).write_bytes(content)
     record = dict(run_id=rid, product_id=p.name, version=d["version"], workflow=workflow,

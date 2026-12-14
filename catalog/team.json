@@ -1,0 +1,6 @@
+{
+  "brief": ["product-brief-builder"],
+  "writer": ["product-brief-builder","tiktok-creative-styles","physical-product-action-references","tiktok-script-storyboard"],
+  "prompt": ["physical-product-action-references","jimeng-prompt-variants"],
+  "planning": ["product-brief-builder","tiktok-creative-styles","tiktok-script-storyboard","physical-product-action-references","jimeng-prompt-variants"]
+}

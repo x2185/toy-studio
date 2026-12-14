@@ -1,0 +1,11 @@
+{
+  "market": "US",
+  "language": "en-US",
+  "duration_seconds": 30,
+  "claims": [
+    {"text":"样车为蓝色","status":"confirmed","evidence":["A01"]},
+    {"text":"是否自带动力","status":"unknown","evidence":[]}
+  ],
+  "restrictions":["仅供本地数据演练，不用于发布"],
+  "questions":["如要演示手推，请补充侧面实拍片段。"]
+}

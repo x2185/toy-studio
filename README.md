@@ -2,7 +2,7 @@
 
 玩具产品设计与内容生产的 Skill 源码仓库 · v0.5.0
 
-**设计助手 V3.1**　[交给 Codex 安装或升级](Rhino9-Kit/使用说明.md) · [箱规测算](Rhino9-Kit/product-design-review/references/carton.md)。独立可选，常规团队安装流程不自动更新它。支持 STEP 实体间距、深度套叠、混装和顶部直放检查。仅在使用 STEP 精算时检查相应 Python 依赖。
+**设计助手 V3.2（含 KeyShot 10 渲染）**　[交给 Codex 安装或升级](Rhino9-Kit/使用说明.md) · [箱规测算](Rhino9-Kit/product-design-review/references/carton.md)。独立可选，常规团队安装流程不自动更新它。支持 STEP 实体间距、深度套叠、混装和顶部直放检查。仅在使用 STEP 精算时检查相应 Python 依赖。
 
 可选扩展见 [本机造型探索和批处理](DESIGN.md)，支持六款轮廓对比、Grasshopper 分款保存与续跑、KeyShot 渲染恢复。
 

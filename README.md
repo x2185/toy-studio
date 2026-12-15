@@ -2,6 +2,8 @@
 
 玩具产品设计与内容生产的 Skill 源码仓库 · v0.5.0
 
+**设计助手 V3**　[安装与使用说明](Rhino9-Kit/使用说明.md) · [箱规测算](Rhino9-Kit/product-design-review/references/carton.md)。下载仓库 ZIP 并解压后，在 Rhino9-Kit 内双击「安装设计助手.cmd」。这是可选的独立安装包，常规团队安装流程不自动更新它。STEP 精算需要额外的本地 Python 依赖。Rhino 9 实时连接请先在设计电脑上做只读检查。
+
 可选扩展见 [本机造型探索和批处理](DESIGN.md)，支持六款轮廓对比、Grasshopper 分款保存与续跑、KeyShot 渲染恢复。
 
 第五阶段新增 [本机管理后台与经验库](DASHBOARD.md)。Windows 双击 Dashboard.cmd 启动。只读展示技能入口，反馈按产品独立保存，采纳后仍由用户决定是否用于新任务。

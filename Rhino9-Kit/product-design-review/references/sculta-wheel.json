@@ -1,0 +1,8 @@
+{
+  "unit": "mm",
+  "formats": ["glb","step","stl","obj","svg"],
+  "variants": [
+    {"id":"A","code":"wheel = cyl(24,12) | cut(cyl(3,18))"},
+    {"id":"B","code":"wheel = cyl(24,12) | cut(cyl(3,18)) | cut(cyl(4,18),at=[(14,0,0),(-14,0,0),(0,14,0),(0,-14,0)])"}
+  ]
+}

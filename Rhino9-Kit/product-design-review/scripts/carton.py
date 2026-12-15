@@ -5,6 +5,17 @@ import math
 import json
 
 AXES = (1, 2, 3)
+
+
+def round_up(mm, step):
+    """Ignore only floating-point residue near a positive multiple, never real stock."""
+    multiple = round(mm / step)
+    tolerance = min(1e-8, 32 * 2.220446049250313e-16 * max(1.0, mm))
+    if multiple > 0 and abs(mm - multiple * step) <= tolerance:
+        return multiple * step
+    return math.ceil(mm / step) * step
+
+
 def number(x):
     if isinstance(x, bool) or not isinstance(x, (float, int)) or not 0 <= x <= 1000000:
         raise ValueError("Expected finite nonnegative millimetres")
@@ -133,7 +144,7 @@ def carton(job):
                         if compact and level==1:
                             continue
                         used=[nx*w+(nx-1)*gap,ny*h+(ny-1)*gap,heights[level]]
-                        inner=[math.ceil((used[j]+2*pad[j])/step)*step for j in range(3)]
+                        inner=[round_up(used[j]+2*pad[j],step) for j in range(3)]
                         outer=None if wall is None else [inner[j]+2*wall[j] for j in range(3)]
                         if limit and any(x>y for x,y in zip(outer,limit)):
                             continue

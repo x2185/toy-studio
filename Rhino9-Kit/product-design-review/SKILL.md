@@ -7,6 +7,8 @@ description: 产品设计改款、配色、局部改型、箱规测算、装箱�
 
 ## 选择工作方式
 
+- V3.1。遇到 STEP 依赖问题或需要检查 Rhino 连接时，运行 scripts/design_check.py。仅 STEP 任务加 --step，按[箱规测算](references/carton.md)处理缺失依赖。注意区分配置和现场连通。
+
 - 询问最小箱规、装箱尺寸、套叠或 CBM 时，优先按[箱规测算](references/carton.md)执行。仅计算与导出新副本，不更改原件，不启动商业渲染。使用者只需说产品、数量、允许的摆法和包装要求。
 
 - 对工程改款、当前选区、批量变体和正式出图，先按[任务分流](references/dispatch.md)调用 scripts/design_route.py。你负责从对话整理输入，设计师不用写代码或填写参数表。按真实工具回读选择执行路径，不能把推荐路线当成已完成的操作。

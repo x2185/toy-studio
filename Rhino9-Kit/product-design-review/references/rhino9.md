@@ -4,7 +4,7 @@
 
 设计师在 Rhino 9 打开工程并选中目标，在 Codex 中说「只检查犀牛连接，告诉我选中了什么」。有可用连接就直接检查，无需再配置。Rhino 内置 AI 面板和外部 Codex 会话是两个入口，不能假设共享本机 Skill 或连接。
 
-外部 Codex 未连接时，在 Rhino 9 命令栏运行 `MCPConnect`。按[McNeel 的 Codex 指南](https://mcneel.github.io/RhinoAI/docs/getting-started/codex/)核对官方路由器位置。Windows 用户可运行随包的「连接犀牛9.cmd」，只选官方路由器程序，不粘贴命令。完成后重启 Codex，新会话再检查。Rhino 9 无需安装 Rhino 8 的插件。若命令不存在，先核实版本和插件加载情况。不要从不明来源下载路由器。
+外部 Codex 未连接时，先由 Codex 运行 python -B scripts/design_check.py。只读检查当前用户的 rhino 注册项、默认版本、路由器路径和 CLI。未发现配置时在 Rhino 9 命令栏运行 `MCPConnect`，交由 Codex 对照[官方指南](https://mcneel.github.io/RhinoAI/docs/getting-started/codex/)和本机输出处理。保留已有配置，必要时重启 Codex 再检查。脚本不识别所有自定义服务名和项目级配置，现场工具回读优先。禁止仅凭配置存在宣称已连接。
 
 ## 只读检查
 

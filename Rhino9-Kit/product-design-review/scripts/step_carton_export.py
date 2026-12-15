@@ -4,6 +4,7 @@ import math
 import sys
 from pathlib import Path
 import numpy as np
+from carton import round_up
 from step_box import (TopoDS, TopLoc_Location, BRepMesh_IncrementalMesh, read_step, explore,
                       TopAbs_SOLID, pose, limits, supports, IFSelect_RetDone)
 from OCP.gp import gp_Pnt, gp_Ax2, gp_Dir
@@ -47,15 +48,25 @@ def export(source,folder,trial,inner):
     matrix=np.array(row["matrix"])
     inner=np.asarray(inner,dtype=float)
     gap=(inner-dims)/2
-    if not np.all(np.isfinite(inner)) or min(gap)<0:
+    if (inner.shape != (3,) or not np.all(np.isfinite(inner)) or min(inner)<=0 or
+            any(round_up(float(d),float(x)) > x for d,x in zip(dims,inner))):
         raise ValueError("Carton too small")
+    gap=np.maximum(gap,0)
     original=read_step(source)
     verified=supports(original,matrix,limits(original,matrix))
     if not np.allclose(verified,[row['low'],row['high']],atol=.01,rtol=0):
         raise ValueError("Source does not match calculation")
+    actual=verified+gap-np.array(row['low'])
+    if np.any(actual[0]<-1e-8) or np.any(actual[1]>inner+1e-8):
+        raise ValueError("Source exceeds inner bounds")
     assembly=original.Moved(pose(matrix,gap-np.array(row["low"])))
     name=folder/("layout-"+str(trial))
-    stp=name.with_suffix(".step")
+    write_layout(assembly,inner,name.with_suffix(".step"),data["solids"])
+    draw_layout(assembly,inner,name,dims,gap)
+
+
+def write_layout(assembly,inner,stp,solids):
+    name=stp.with_suffix("")
     if stp.exists() or name.with_suffix(".svg").exists():
         raise ValueError("Use new output names")
     wire=TopoDS_Compound()
@@ -76,10 +87,11 @@ def export(source,folder,trial,inner):
     if writer.Write(str(stp))!=IFSelect_RetDone:
         raise ValueError("Cannot export STEP")
     reread=read_step(stp)
-    if len(list(explore(reread,TopAbs_SOLID)))!=data["solids"]:
+    if len(list(explore(reread,TopAbs_SOLID)))!=solids:
         raise ValueError("Solid count changed")
     if not np.allclose(supports(reread,np.eye(3),limits(reread,np.eye(3))),[np.zeros(3),inner],atol=.02,rtol=0):
         raise ValueError("STEP readback failed")
+def draw_layout(assembly,inner,name,dims,gap):
     def fmt(a):
         return ' × '.join(f'{v:.2f}'.rstrip('0').rstrip('.') for v in a)
     svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700"><rect width="100%" height="100%" fill="#f5f8fa"/><g font-family="Microsoft YaHei,sans-serif" fill="#17374e">',

@@ -1,6 +1,10 @@
 # Toy Studio 团队工具 · v0.4.0
 
-## 同事第一次使用
+## 设计团队
+
+请把 [设计模块链接](https://github.com/x2185/toy-studio/tree/main/Rhino9-Kit) 或完整的 Rhino9-Kit 文件夹交给 Codex。按模块说明同时安装产品改款和 KeyShot 渲染两个 Skill。升级时沿用同一入口。下方 ToyStudio.cmd 管理内容策划组合。
+
+## 内容策划团队第一次使用
 
 1. 在 Windows 上准备 Python 3.10 或更高版本及 Codex。解压完整 ZIP 到普通本地文件夹。不要放进技能目录，不需要管理员权限。
 2. 双击 ToyStudio.cmd。先看「目标」和每个技能的状态。目标固定为当前用户的 %USERPROFILE%\.codex\skills。使用自定义 Codex 目录的电脑请先核对，不一致时退出。

@@ -16,7 +16,7 @@
 
 第一阶段保存五个策划技能的可追溯副本。日常使用仍从原有 Codex 安装目录加载。克隆、校验和提交都不会安装技能或触发视频生成。
 
-## 从这里开始
+## 内容策划的五个步骤
 
 | 顺序 | 技能 | 交付与复核 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@
 
 ## 离线验收
 
-在仓库根目录使用 Python 3.10 或以上，无需安装第三方库。
+工作台基础检查使用 Python 3.10 或以上。设计模块单独运行 `python -B -m unittest discover -s Rhino9-Kit`，STEP 集成测试需要安装几何依赖。
 
 ```powershell
 python -B tools/check.py
@@ -43,5 +43,5 @@ python -B -m unittest discover -s tests -v
 
 - [源码清单](catalog/skills.json) 记录引入来源及逐文件 SHA-256。0.1.0 是本仓库初始版本，不代表上游版本。五个包没有必装的其他技能。
 - [策划组合](catalog/profiles.json) 记录工作顺序，暂不自动调度或安装。
-- [依赖登记](catalog/dependencies.json) 仅保存其余技能的入口指纹。pending 表示待评估导入，independent 表示独立发布，external 表示外部维护。bundled 表示随父包管理。入口指纹不代表整个包的版本。
+- [依赖登记](catalog/dependencies.json) 仅保存其余技能的入口指纹。设计和渲染两项已收录在 Rhino9-Kit，其源码及版本以模块内两份校验清单为准。其他条目的 pending 表示待评估导入，independent 表示独立发布，external 表示外部维护。bundled 表示随父包管理。入口指纹不代表整个包的版本。
 - 后续维护先在分支中修改源码，逐文件审查并更新清单，再运行检查。仓库与已安装版发生差异时先比较，不自动覆盖。详见 [维护约定](AGENTS.md)。

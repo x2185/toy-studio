@@ -15,7 +15,7 @@
 | 模型改款、配色对比、Rhino 选区和箱规测算 | [产品改款与效果对比](product-design-review/SKILL.md) |
 | 用已有 BIP 出图、更换机位、排查渲染问题 | [KeyShot 10 产品渲染](keyshot10-product-variants/SKILL.md) |
 
-已有旧版的同事也使用同一条指令。访问私有仓库需要读取权限，也可以把完整的 Rhino9-Kit 压缩包交给 Codex。
+已有旧版的同事也使用同一条指令。公开仓库可直接读取，也可以把完整的 Rhino9-Kit 压缩包交给 Codex。
 
 ## 结构改款与三维对照
 

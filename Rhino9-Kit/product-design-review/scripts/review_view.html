@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>结构改款对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#173745;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1450px;margin:auto;padding:3vh 4vw}small{color:#19746c;font-weight:bold;letter-spacing:2px}h1{margin:0 0 14px;font-size:26px}nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}button{font:inherit;border:1px solid #ccdad8;background:white;color:inherit;border-radius:8px;padding:6px 15px;cursor:pointer}button.on,button:hover{background:#135c55;color:white}section{margin:14px 0;position:relative;height:53vh;min-height:295px;background:linear-gradient(90deg,#edf2f4,#fff 49.9%,#c9d6d5 50%,#fff 50.1%,#e5f3ef);border:1px solid #d4e1e1;border-radius:16px;overflow:hidden}b{position:absolute;top:14px;left:2%;background:#365064;color:white;border-radius:6px;padding:3px 12px;pointer-events:none}b+b{left:52%;background:#11786b}input{accent-color:#14796f;width:24vw}aside,p{padding:12px 16px;border-radius:9px;background:white;white-space:pre-line}aside{color:#874e1e;background:#fff4df}footer{font-size:14px;color:#536976}canvas{cursor:grab}
+</style>
+<main><small>TOY STUDIO　/　结构评审　·　mm</small><h1 id="title">正在读取内嵌模型…</h1><nav></nav>
+<section><b>原件</b><b>改款</b></section>
+<footer><button id="reset">复位视角</button><button id="under">看底面</button><label>分离示意 <input type="range" min="0" max="100" value="0"></label>拖动同步旋转，滚轮缩放，右键平移</footer>
+<p></p><aside></aside></main>
+<script>__ENGINE__</script>
+<script>
+const el=q=>document.querySelector(q), T=CAD, V=T.Vector3
+async function start(){
+ const stream=new Blob([Uint8Array.from(atob('__DATA__'),x=>x.charCodeAt(0))]).stream()
+ const [title,rows,note]=await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).json()
+ el('#title').textContent=document.title=title
+ el('aside').textContent='待确认　'+note
+ const box=el('section'),r=new T.WebGLRenderer({antialias:true,alpha:true})
+ r.setPixelRatio(Math.min(devicePixelRatio,1.6))
+ box.append(r.domElement)
+ const c=new T.OrthographicCamera()
+ c.up.set(0,0,1)
+ const ctrl=new T.OrbitControls(c,r.domElement)
+ let choice=-1,w,h
+ const scenes=[1,2].map(side=>{
+   const s=new T.Scene()
+   s.add(new T.HemisphereLight(0xffffff,0xe1edf3,1.6))
+   for(const pos of [[3,-4,6],[-2,4,-5]]){
+    let l=new T.DirectionalLight(0xffffff,1.9)
+    l.position.set(...pos)
+    s.add(l)
+   }
+   const parts=rows.map(row=>{
+    const [p,i]=row[side],g=new T.BufferGeometry()
+    g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+    g.setIndex(i)
+    g.computeVertexNormals()
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({color:side===1?0xa1b4c1:0x4db4a0,side:T.DoubleSide}))
+    s.add(m)
+    return m
+   })
+   return {s,parts}
+ })
+ function draw(){
+  r.setScissorTest(true)
+  scenes.forEach(({s},i)=>{
+   r.setViewport(i*w,0,w,h)
+   r.setScissor(i*w,0,w,h)
+   r.render(s,c)
+  })
+ }
+ function reset(bottom=false){
+  w=box.clientWidth/2;h=box.clientHeight;r.setSize(2*w,h)
+  const bounds=new T.Box3()
+  for(const {parts} of scenes)for(const m of parts)if(m.visible)bounds.expandByObject(m)
+  const d=Math.max(.01,bounds.getSize(new V()).length()),mid=bounds.getCenter(new V())
+  const size=d*.59*Math.max(1,h/w)
+  Object.assign(c,{top:size,bottom:-size,left:-size*w/h,right:size*w/h,near:d*.001,far:d*10,zoom:1})
+  c.position.set(...(bottom?[0,-.001,-1]:[.52,-1,.78])).normalize().multiplyScalar(d*3).add(mid)
+  ctrl.target.copy(mid);c.updateProjectionMatrix();ctrl.update();draw()
+ }
+ function select(j){
+  choice=j
+  document.querySelectorAll('nav button').forEach((btn,k)=>btn.classList.toggle('on',k===j+1))
+  for(const {parts} of scenes)parts.forEach((m,i)=>{
+    m.visible=j<0||j===i
+    m.position.fromArray(rows[i][4]).multiplyScalar(j<0?el('input').value/100:0)
+  })
+  el('input').disabled=j>=0
+  el('p').textContent=j<0?rows.map(row=>row[0]+'　'+row[3]).join('\n'):rows[j][3]
+  reset()
+ }
+ ;['整机',...rows.map(row=>row[0])].forEach((label,i)=>{
+   const btn=document.createElement('button')
+   btn.textContent=label;btn.onclick=()=>select(i-1);el('nav').append(btn)
+ })
+ ctrl.addEventListener('change',draw)
+ el('#reset').onclick=()=>reset()
+ el('#under').onclick=()=>reset(true)
+ el('input').oninput=()=>select(choice)
+ window.onresize=()=>reset()
+ select(-1)
+}
+start().catch(()=>el('#title').textContent='三维加载失败，请用支持 WebGL 的新版 Edge 或 Chrome 打开')
+</script></html>

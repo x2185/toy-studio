@@ -1,11 +1,13 @@
 ---
 name: product-design-review
-description: 产品设计改款、配色、局部改型、箱规测算、装箱排列与 CBM 对比。支持 STEP/STP 异形曲面最小包围盒搜索、Rhino 9 MCP 选区、Rhino 7 工程核对、Grasshopper 方案和 Sculta 网格改款。
+description: STEP 结构设计、模型修改与离线 HTML 三维对照、产品设计改款、配色、局部改型、箱规测算、装箱排列与 CBM 对比。支持 STEP/STP 异形曲面最小包围盒搜索、Rhino 9 MCP 选区、Rhino 7 工程核对、Grasshopper 方案和 Sculta 网格改款。
 ---
 
 # 产品改款与效果对比
 
 ## 选择工作方式
+
+- 用户提出 STEP/STP 结构设计、改模型、装配验证或出 HTML 对照时，先按任务分流传 source=step，改型用 surface，已有两版对照用 measure。step-review-copy 按[结构改款与交付](references/step-review.md)操作。只要求看对照时不改模型。
 
 - V3.1。遇到 STEP 依赖问题或需要检查 Rhino 连接时，运行 scripts/design_check.py。仅 STEP 任务加 --step，按[箱规测算](references/carton.md)处理缺失依赖。注意区分配置和现场连通。
 

@@ -24,6 +24,8 @@ def plan(task, source, caps=(), snapshot=None, render=False):
             return stop("请提供 STEP、可读取的 Rhino 工程或真实尺寸")
         if not snapshot or "python" not in caps:
             return stop("请先连接当前犀牛并确认选区")
+    elif source == "step" and task in ("surface", "simple", "variants", "measure"):
+        return ready("step-review-copy")
     elif source in ("step","dimensions"):
         return stop("该输入路线仅用于箱规")
     if task == "render":

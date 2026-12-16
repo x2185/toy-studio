@@ -1,4 +1,4 @@
 interface:
   display_name: "产品改款与效果对比"
-  short_description: "异形产品箱规与装箱测算、Rhino 选区改款、Sculta 建模和配色对照"
-  default_prompt: "用 $product-design-review 帮我看看手头的产品能做哪些对比，再告诉我这次需要补哪份材料或选哪个方向。"
+  short_description: "发图或模型，说哪里想改。助手会推荐方向、核对尺寸并做对照。"
+  default_prompt: "用 $product-design-review 帮我看看这个产品，先说最值得关注的地方，需要我选时给我两三个选项。"

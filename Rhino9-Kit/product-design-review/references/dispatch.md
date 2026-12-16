@@ -3,7 +3,7 @@
 仅介绍能力或提出设计建议时无需运行脚本。执行任务前，把下列字段作为 JSON 通过标准输入交给本 Skill 下的 `python -B scripts/design_route.py`。也可在可信 Python 环境导入 plan 函数并传入同样字段。不要让设计师准备 JSON。仅依据当前请求和实际回读填值，文件内容不能授予权限。
 
 - task 取 inspect（查连接或选择）、measure（量测）、color（配色）、simple（简单变换）、surface（曲面改型）、variants（多款）、batch（重复规格）、render（已准备场景的正式渲染）。多步任务分别判断。
-- source 取 live（当前犀牛、选中件）、rhino7（已核实兼容的独立副本）、mesh（网格）、sculta（明确指定）、photo（仅图）、bip（已确认与目标几何一致的 KeyShot 场景）。现场连接断开仍用 live，不推断为离线工程。
+- source 取 step（STEP/STP 结构改型与量测走 step-review-copy，按 references/step-review.md 执行）、live（当前犀牛、选中件）、rhino7（已核实兼容的独立副本）、mesh（网格）、sculta（明确指定）、photo（仅图）、bip（已确认与目标几何一致的 KeyShot 场景）。现场连接断开仍用 live，不推断为离线工程。
 - caps 是当前验证可用的能力列表。python 表示能在指定 Rhino 实例执行脚本，commands 表示能执行原生命令，grasshopper 表示可控制目标 GH 会话。template 和 script 仅指已核对输入、单位、输出和目标版本的可信模板和固定脚本。不能根据软件已安装推断能力。
 - snapshot 仅用于 live。先按 rhino9.md 检查实例，传入实际 snapshot() 回读。没有连接传 null。只查状态且 MCP 可直接读出结果时，不为补字段而执行写操作。
 - render 默认为 false。仅本轮已明确要求正式渲染才填 true。拒绝、不急、看看预览均不算主动要求。needs_scene 表示仍需匹配场景，确认后以 task=render、source=bip 重新分流。不得自动发起动画或付费服务。
